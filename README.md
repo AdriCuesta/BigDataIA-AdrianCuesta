@@ -21,7 +21,9 @@ El análisis ejecuta los SQL de `queries/` y contrasta sus resultados con un rec
 
 Abre esta carpeta como proyecto de Codex o ejecuta `codex` desde su raíz. `AGENTS.md` enlaza las reglas y `.agents/skills/` contiene las habilidades para Codex. Se conservan `CLAUDE.md` y `.claude/skills/` para la estructura exigida por el enunciado.
 
-Después de preparar la base, `codex mcp get duckdb` permite comprobar que la CLI reconoce el servidor de `.codex/config.toml`. El servidor usa la ruta relativa `data/analysis.duckdb` y abre la base local en solo lectura por defecto. La plantilla `.mcp.json.example` describe el mismo servidor para el formato requerido por la práctica. [Servidor MotherDuck](https://github.com/motherduckdb/mcp-server-motherduck).
+Al abrir el repositorio por primera vez, márcalo como proyecto de confianza para que Codex cargue `.codex/config.toml`. Después de preparar la base, ejecuta `codex mcp get duckdb` desde la raíz para comprobar que la CLI reconoce el servidor. [Configuración de proyectos en Codex](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence).
+
+El servidor usa la ruta relativa `data/analysis.duckdb` y abre la base local en solo lectura por defecto. La plantilla `.mcp.json.example` describe el mismo servidor para el formato requerido por la práctica. [Servidor MotherDuck](https://github.com/motherduckdb/mcp-server-motherduck).
 
 Para comprobar el servidor, usa la herramienta `execute_query` con `SELECT label + 1 AS stars, COUNT(*) AS n FROM review_lengths GROUP BY label ORDER BY stars` en su argumento `sql`. Para reproducir las cifras del informe, usa el script de análisis, que incluye el contraste con Python.
 
