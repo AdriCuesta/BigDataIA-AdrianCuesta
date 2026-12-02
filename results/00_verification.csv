@@ -1,0 +1,4 @@
+check,status,n_reviews
+quality_sql_vs_python,ok,650000
+metrics_sql_vs_python,ok,650000
+group_counts_sum_to_eligible,ok,650000
